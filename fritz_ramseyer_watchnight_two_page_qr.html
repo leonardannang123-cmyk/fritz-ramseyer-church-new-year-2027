@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fritz Ramseyer Memorial Congregation | New Year's Eve</title>
+<style>
+:root{--navy:#071b31;--blue:#123b59;--gold:#e4bd62;--cream:#fffaf0;--ink:#161616}
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,"Times New Roman",serif;color:var(--ink);background:#071b31}
+.page{min-height:100vh}
+.welcome{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:
+ radial-gradient(circle at 15% 15%,#ffffff24 0 2px,transparent 3px),
+ radial-gradient(circle at 80% 22%,#e4bd6250 0 2px,transparent 3px),
+ radial-gradient(circle at 68% 76%,#ffffff30 0 2px,transparent 3px),
+ radial-gradient(circle at 28% 82%,#e4bd6240 0 2px,transparent 3px),
+ linear-gradient(145deg,#061426 0%,#123b59 52%,#071b31 100%);background-size:90px 90px,130px 130px,110px 110px,150px 150px,cover;position:relative;overflow:hidden}
+.welcome:before,.welcome:after{content:"✦";position:absolute;color:#e4bd6280;font-size:clamp(100px,20vw,240px);pointer-events:none}
+.welcome:before{top:-35px;left:-25px}.welcome:after{right:-20px;bottom:-65px}
+.welcome-card{position:relative;z-index:1;width:min(720px,100%);text-align:center;color:white;padding:clamp(25px,5vw,55px);border:1px solid #e4bd6299;border-radius:22px;background:#071b31dc;box-shadow:0 20px 70px #0008}
+.eyebrow{font:700 12px Arial,sans-serif;letter-spacing:3px;color:var(--gold)}
+.crest{font-size:48px;margin:10px 0}
+h1{font-size:clamp(28px,5vw,48px);line-height:1.15;margin:12px 0;color:#fff}
+.welcome-card .theme{font-size:clamp(16px,2.8vw,22px);color:#f5d98b;font-weight:bold}
+.welcome-card p{line-height:1.6}
+.goldline{height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:22px 0}
+.next{display:inline-block;margin-top:12px;padding:14px 34px;border:0;border-radius:999px;background:var(--gold);color:#172334;font-weight:bold;font-size:16px;cursor:pointer}
+.next:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.qr-area{margin:25px auto 0;padding:17px;background:#fff;color:#222;border-radius:14px;width:min(290px,100%)}
+#qrcode{display:flex;justify-content:center;align-items:center;min-height:220px}
+#qrcode img,#qrcode canvas{max-width:100%;height:auto!important}
+.qr-help{font:12px/1.5 Arial,sans-serif;color:#444;margin:10px 0 0}
+.url-entry{margin:16px auto 0;max-width:520px;text-align:left;font:13px Arial,sans-serif}
+.url-entry label{display:block;margin-bottom:7px;color:#f5d98b}
+.url-entry input{width:100%;padding:12px;border:1px solid #b7c6d4;border-radius:8px;font-size:14px}
+.url-entry small{display:block;color:#d8e0e8;margin-top:6px;line-height:1.4}
+.program-page{display:none;min-height:100vh;background:#f1eee6}
+.program-header{background:linear-gradient(135deg,#071b31,#174a68);color:white;text-align:center;padding:34px 18px;border-bottom:6px solid var(--gold)}
+.program-header .eyebrow{color:#f5d98b}
+.program-header h1{font-size:clamp(25px,4vw,40px)}
+main{max-width:900px;margin:24px auto;padding:0 15px 30px}
+section{background:white;margin:16px 0;padding:22px;border:1px solid #e0ddd5;border-radius:12px;box-shadow:0 5px 18px #0000000a}
+h2{color:#123b59;border-bottom:2px solid var(--gold);padding-bottom:8px;margin-top:0}
+h3{color:#123b59;margin-bottom:5px}
+.center{text-align:center}
+.theme2{font-size:1.15rem;font-weight:bold;color:#123b59}
+.details{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.detail{background:#f7f5ef;padding:13px;border-left:4px solid var(--gold)}
+.program{list-style:none;padding:0;margin:0;counter-reset:item}
+.program li{counter-increment:item;display:flex;gap:10px;align-items:flex-start;padding:10px 5px;border-bottom:1px solid #ece9e1}
+.program li:before{content:counter(item) ".";font-weight:bold;color:#123b59;min-width:25px}
+.program li span{display:block}
+footer{background:#071b31;color:white;text-align:center;padding:28px 15px;border-top:5px solid var(--gold)}
+.back{display:block;margin:0 auto 15px;background:#123b59;color:white;border:0;border-radius:7px;padding:10px 16px;cursor:pointer}
+@media print{.welcome,.back{display:none!important}.program-page{display:block!important}body{background:white}section{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="page welcome" id="welcomePage">
+ <div class="welcome-card">
+  <div class="eyebrow">PRESBYTERIAN CHURCH OF GHANA</div>
+  <div class="crest">✦ ✧ ✦</div>
+  <h1>Fritz Ramseyer Memorial Congregation</h1>
+  <p>Bubiashie, Accra</p>
+  <div class="goldline"></div>
+  <p class="theme">WATCH NIGHT SERVICE · NEW YEAR EVE</p>
+  <p><strong>COME, LET US PRAISE THE LORD!</strong></p>
+  <p>31 December, 2026 · 9:00 p.m. – 12:30 a.m.</p>
+  <button class="next" onclick="showProgramme()">NEXT&nbsp; →</button>
+  <div class="qr-area">
+   <strong>SCAN TO OPEN THE WELCOME PAGE</strong>
+   <div id="qrcode"></div>
+   <p class="qr-help" id="qrHelp">The QR code will be created for the website address.</p>
+  </div>
+  <div class="url-entry">
+   <label for="siteUrl">Website link for your QR code</label>
+   <input id="siteUrl" type="url" placeholder="Paste your GitHub Pages link here (https://...)">
+   <small>After publishing with GitHub Pages, paste the website link here. The QR code will update. A QR made from a computer-only file link will not open on other phones.</small>
+  </div>
+ </div>
+</div>
+
+<div class="page program-page" id="programmePage">
+ <header class="program-header">
+  <div class="eyebrow">PRESBYTERIAN CHURCH OF GHANA</div>
+  <h1>Fritz Ramseyer Memorial Congregation</h1>
+  <p>Bubiashie, Accra</p>
+  <p><strong>ORDER OF SERVICE · WATCH NIGHT / NEW YEAR EVE</strong></p>
+  <p style="color:#f5d98b;font-weight:bold">COME, LET US PRAISE THE LORD!</p>
+ </header>
+ <main>
+  <button class="back" onclick="showWelcome()">← Back to Welcome Page</button>
+  <section class="center">
+   <h2>Watch Night Service</h2>
+   <p class="theme2">“Celebrating Our Heritage: Building on the Foundation Already Laid”</p>
+   <p><strong>1 Corinthians 3:11</strong></p>
+   <div class="details">
+    <div class="detail"><strong>Date</strong><br>31 December, 2026</div>
+    <div class="detail"><strong>Time</strong><br>9:00 p.m. – 12:30 a.m.</div>
+    <div class="detail"><strong>Preacher</strong><br>Rev. Lawrence Borquaye</div>
+    <div class="detail"><strong>Service Leader</strong><br>Cat. Eugene B. Ofori-Atta</div>
+   </div>
+  </section>
+  <section>
+   <h2>Bible Reading</h2>
+   <p><strong>Psalm 148; Galatians 4:4–7; Luke 2:22–40</strong></p>
+   <h3>Bible Readers</h3>
+   <p>Twi: Eld. Cynthia Sarfo<br>English: Eld. Patricia Sasu<br>Ga: Eld. Ernestina F. Mensah</p>
+  </section>
+  <section>
+   <h2>Order of Service Programme</h2>
+   <ol class="program">
+    <li><span>Call to Worship — Cat. Eugene B. Ofori-Atta (9:00 p.m.)</span></li>
+    <li><span>Processional Hymn — PHB</span></li>
+    <li><span>Scripture Sentence — Cat. Eugene B. Ofori-Atta</span></li>
+    <li><span>Hymn of Praise — PHB 30</span></li>
+    <li><span>Prayer — Cat. Eugene B. Ofori-Atta</span></li>
+    <li><span>Songs of Praise — Ramseyer Ambassadors</span></li>
+    <li><span>Bible Reading — Panel (English, Ga &amp; Twi)</span></li>
+    <li><span>Song — Church Choir</span></li>
+    <li><span>Song Ministration — Ramseyer Ambassadors</span></li>
+    <li><span>Word of Exhortation — Rev. Lawrence Borquaye</span></li>
+    <li><span>Hymn of Trust — PHB 333</span></li>
+    <li><span>Offertory — Singing Band</span></li>
+    <li><span>1st Prayer — Eld. (Dr.) David Tettey-Tawiah</span></li>
+    <li><span>Song — Women’s Fellowship</span></li>
+    <li><span>Commemoration of the Faithful Departed</span></li>
+    <li><span>Ushing of Year 2027 — 11:30 p.m. – 12:05 a.m.; Rev. Lawrence Borquaye</span></li>
+    <li><span>Offertory — 1st Money to God; Ramseyer Ambassadors</span></li>
+    <li><span>Announcement — Session Clerk</span></li>
+    <li><span>New Year Prayer / Anointing Service — Agents</span></li>
+    <li><span>Offertory Prayer — Cat. Eugene B. Ofori-Atta</span></li>
+    <li><span>Closing Hymn — Afe Ako Apro</span></li>
+    <li><span>Closing Prayer and Benediction — Rev. Lawrence Borquaye</span></li>
+    <li><span>Recessional Hymn — PHB 529 (12:30 a.m.)</span></li>
+   </ol>
+  </section>
+  <section>
+   <h2>Church Prayer Meetings</h2>
+   <p><strong>Tuesdays:</strong> Destiny Hour — 9:00 a.m. – 11:00 a.m.</p>
+   <p><strong>Fridays:</strong> Gethsemane Hour — 7:00 p.m. – 8:30 p.m.</p>
+   <p><strong>1st Sunday of the Month:</strong> Commanding the Month — 7:00 a.m. – 8:30 a.m.</p>
+  </section>
+  <section>
+   <h2>Church Contacts</h2>
+   <p><strong>Minister-In-Charge:</strong> Rev. Lawrence Borquaye — 0242918739</p>
+   <p><strong>Catechist:</strong> Cat. Eugene Boakye Ofori Atta — 0244768673</p>
+   <p><strong>Senior Presbyter:</strong> Eld. Robert Nii Abbey — 0264109227</p>
+   <p><strong>Session Clerk:</strong> Eld. Mathias O. Buedi — 0241648358</p>
+   <p><strong>Finance &amp; Administrator:</strong> Bro. Justice Kofi Nii Otoo Lartey — 0244680733 / 0556978234</p>
+   <p><strong>Office:</strong> P. O. Box KN 1945, Kaneshie, Accra</p>
+   <p><strong>Email:</strong> fritzramseyerpresby@yahoo.com</p>
+   <p><strong>Telephone:</strong> 0302-231089 / 0559753547</p>
+   <p><strong>GPS Address:</strong> GA-399-1314</p>
+   <p><strong>Church MoMo Number:</strong> 0593864764</p>
+  </section>
+ </main>
+ <footer>
+  <h2 style="color:#f5d98b;border:0">HAPPY NEW YEAR TO YOU ALL</h2>
+  <p>GOD RICHLY BLESS YOU FOR COMING</p>
+ </footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+function showProgramme(){
+ document.getElementById('welcomePage').style.display='none';
+ document.getElementById('programmePage').style.display='block';
+ history.replaceState(null,'',location.pathname+location.search+'#programme');
+ window.scrollTo(0,0);
+}
+function showWelcome(){
+ document.getElementById('programmePage').style.display='none';
+ document.getElementById('welcomePage').style.display='flex';
+ history.replaceState(null,'',location.pathname+location.search);
+ window.scrollTo(0,0);
+}
+const urlInput=document.getElementById('siteUrl');
+const qrBox=document.getElementById('qrcode');
+let qr;
+function makeQR(value){
+ qrBox.innerHTML='';
+ if(!window.QRCode){document.getElementById('qrHelp').textContent='QR library did not load. Check your internet connection and refresh.';return;}
+ if(!value){document.getElementById('qrHelp').textContent='Paste your published website link above to create a scannable QR code.';return;}
+ try{
+  new URL(value);
+  qr=new QRCode(qrBox,{text:value,width:220,height:220,colorDark:'#071b31',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.H});
+  document.getElementById('qrHelp').textContent='Scan this code to open the welcome page, then press NEXT to view the programme.';
+ }catch(e){document.getElementById('qrHelp').textContent='Please enter a complete website link beginning with https://';}
+}
+urlInput.addEventListener('input',()=>makeQR(urlInput.value.trim()));
+if(location.protocol==='http:'||location.protocol==='https:'){
+ urlInput.value=location.href.split('#')[0];
+ makeQR(urlInput.value);
+}else{
+ makeQR('');
+}
+if(location.hash==='#programme')showProgramme();
+</script>
+</body>
+</html>
